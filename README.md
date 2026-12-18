@@ -143,3 +143,21 @@ cargo run --locked -- restore journal-backup.json data/restored.sqlite3
 ```
 
 恢复命令验证版本、笔记地址、发布记录、媒体及引用关系，在临时目录校验索引与内容文件，完成后生成目标数据库和对应的 `.files/` 目录。将 `BLOG_DB` 指向恢复出的文件即可独立验证或切换服务。备份含私有草稿，应存放在站点静态目录之外。
+
+## GitHub Actions 持续集成与发布
+
+[Backend CI/CD](https://github.com/Jack-monster/blog_rust_backend/actions/workflows/backend.yml) 对 PR 和 main 推送执行部署脚本测试、Rust 格式检查、Clippy 和集成测试。main 通过检查后构建 x86_64 Linux musl 发布包，压缩产物保留 14 天。手动运行工作流时仅 main 可发布。发布前核对分支最新提交，同一时间仅允许一个生产部署。
+
+服务器使用 systemd 的 `jason-blog` 服务。GitHub Actions 使用以下仓库 Secrets，部署时无需读取博客密码。
+
+- `BLOG_HOST` 保存 SSH 主机地址。
+- `BLOG_HOST_KEY` 保存已核实的主机公钥，格式为 `ssh-ed25519 公钥内容`。
+- `BLOG_DEPLOY_KEY` 保存独立的 Ed25519 私钥。服务器在 root 的 authorized_keys 中为对应公钥设置 `restrict,command="/usr/bin/python3 -I /etc/jason-blog/receive.py"`。该密钥只可提交发布包，不能启动交互终端或转发端口。
+
+[接收端](deploy/receive.py) 由管理员单独安装到上述路径，属主 root，权限 600。变更接收端后需由管理员核对并同步。工作流只替换后端程序。接收端校验 SHA-256、大小和 ELF 架构，停止服务后备份原程序与整个数据目录，再原子替换程序并启动。通过本机 Nginx HTTPS 检查后将版本写入 `/etc/jason-blog/deployed-commit`。工作流再从公网验证公开接口。
+
+### 回滚
+
+在 Actions 的部署日志中查找 Backup 路径。每次发布前的程序与数据保存在 `/etc/jason-blog/releases/` 下独立目录，目录名前缀是**即将部署**的提交短哈希。备份包含私有内容，需定期检查空间并保留可用恢复点。
+
+服务器健康检查失败会尝试恢复上版程序。数据库不会自动倒退。已有版本可以兼容当前数据库时，也可用 git revert 回退变更后推送 main 重新发布。如果数据库升级不兼容，先停止服务并另存现有数据，再从同一次备份成套恢复程序和 data 目录，保留文件属主及权限，核对备份后新增的内容。启动服务后检查公开接口和工作台。

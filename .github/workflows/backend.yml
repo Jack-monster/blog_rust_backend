@@ -27,6 +27,7 @@ jobs:
             ~/.cargo/registry
             target
           key: rust-musl-${{ runner.arch }}-${{ hashFiles('Cargo.lock', 'Cargo.toml') }}
+      - run: python3 -m unittest discover -s deploy
       - run: cargo fmt --check
       - run: cargo clippy --locked --all-targets -- -D warnings
       - run: cargo test --locked
@@ -74,7 +75,7 @@ jobs:
           fi
           umask 077
           key=$(mktemp)
-          trap 'rm -f "$key"' EXIT
+          trap 'unlink "$key"' EXIT
           printf '%s\n' "$DEPLOY_KEY" > "$key"
           mkdir -p ~/.ssh
           printf '%s %s\n' "$HOST" "$HOST_KEY" > ~/.ssh/known_hosts
