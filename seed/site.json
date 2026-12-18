@@ -1,0 +1,156 @@
+{
+  "profile": {
+    "name": "Jason",
+    "role": "平时写 Java，现在也写 Android。",
+    "introduction": "这里记了几件我花过时间弄明白的事：遥控器的焦点怎么走，协程怎么停下来，还有 Spring AI 怎么一段段返回消息。",
+    "school": "西安电子科技大学 · 电子信息工程本科",
+    "email": "1811663227@qq.com",
+    "github": "https://github.com/Jack-monster",
+    "avatar": "/journal-cat.webp",
+    "internship": {
+      "company": "TCL TV",
+      "position": "Android 应用开发实习",
+      "period": "2026.08.17 - 至今"
+    },
+    "jobStatus": {
+      "visible": false,
+      "text": "Open to opportunities"
+    }
+  },
+  "projects": [
+    {
+      "eyebrow": "FEATURED · FULL STACK",
+      "title": "校园智能失物招领系统",
+      "description": "从后端、跨端产品到 Agent 助手的完整工程实践，围绕真实校园场景解决信息发布、检索与隐私保护问题。",
+      "highlights": [
+        "5 万请求回源率 0.22%",
+        "图片上传 P50 约降低 50%",
+        "Agent 全链路审计与异步落库"
+      ],
+      "tags": [
+        "Spring Boot",
+        "Spring AI",
+        "Redis",
+        "MySQL",
+        "UniApp"
+      ],
+      "docsUrl": "/projects/hc089ddg/",
+      "notes": [
+        "/blog/bec8evii/"
+      ],
+      "featured": true
+    },
+    {
+      "eyebrow": "TOOLING",
+      "title": "EasyJava 代码生成器",
+      "description": "基于 JDBC 元数据与文本模板生成 Spring + MyBatis 工程骨架，让重复的基础代码交给工具。",
+      "highlights": [
+        "可扩展 Builder 设计",
+        "生成统一响应与分页工具"
+      ],
+      "tags": [
+        "Java",
+        "JDBC",
+        "MyBatis",
+        "Maven"
+      ],
+      "featured": true
+    },
+    {
+      "eyebrow": "YOU ARE HERE",
+      "title": "Jason's Blog",
+      "description": "基于 VuePress 构建的个人技术主页与知识沉淀空间，从视觉设计到部署维护持续迭代。",
+      "highlights": [
+        "静态站点与本地搜索",
+        "深浅色与响应式体验"
+      ],
+      "tags": [
+        "VuePress",
+        "Vue 3",
+        "Nginx"
+      ]
+    }
+  ],
+  "stackGroups": [
+    {
+      "title": "后端开发",
+      "items": [
+        "Java",
+        "Spring Boot",
+        "Spring MVC",
+        "MyBatis",
+        "Maven"
+      ]
+    },
+    {
+      "title": "响应式与通信",
+      "items": [
+        "WebFlux",
+        "Reactor",
+        "Netty",
+        "SSE",
+        "WebSocket"
+      ]
+    },
+    {
+      "title": "AI 应用",
+      "items": [
+        "Spring AI",
+        "ChatClient",
+        "Function Calling",
+        "Agent",
+        "OCR"
+      ]
+    },
+    {
+      "title": "应用与跨端",
+      "items": [
+        "Android",
+        "UniApp",
+        "Vue 3",
+        "微信小程序",
+        "HarmonyOS"
+      ]
+    },
+    {
+      "title": "数据与工程",
+      "items": [
+        "MySQL",
+        "Redis",
+        "Docker",
+        "Nginx",
+        "Linux",
+        "Git"
+      ]
+    },
+    {
+      "title": "安全与认证",
+      "items": [
+        "JWT",
+        "CAS",
+        "OpenID",
+        "HMAC-SHA256",
+        "HTTPS"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "period": "2026.08 - NOW",
+      "title": "TCL TV",
+      "subtitle": "Android 应用开发实习",
+      "description": "进入 Android 与大屏应用开发场景，持续拓展客户端工程能力。"
+    },
+    {
+      "period": "2025.11 - 2026.05",
+      "title": "校园智能失物招领系统",
+      "subtitle": "独立设计与开发",
+      "description": "完成后端、跨端、AI Agent、性能优化与部署的端到端实践。"
+    }
+  ],
+  "featured": [
+    "/blog/ei3989az/",
+    "/blog/bec8evii/",
+    "/blog/gkwkkmcl/"
+  ]
+}

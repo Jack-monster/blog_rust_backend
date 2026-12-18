@@ -1,0 +1,11 @@
+/target/
+/data/
+.env
+.idea/
+.DS_Store
+.env.*
+*.sqlite3*
+*.db
+*.pem
+*.key
+__pycache__/
