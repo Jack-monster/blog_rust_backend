@@ -40,7 +40,27 @@ jobs:
           cargo build --release --locked --target x86_64-unknown-linux-musl
           cp target/x86_64-unknown-linux-musl/release/blog-backend .
           strip blog-backend
-          gzip -9 blog-backend
+          gzip -9k blog-backend
+      - name: Build and smoke-test Docker image
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          mkdir -p image/empty
+          touch image/empty/.keep
+          cp blog-backend image/
+          tag="blog-backend:$GITHUB_SHA"
+          docker build -f deploy/Dockerfile -t "$tag" image
+          export BLOG_ADMIN_PASSWORD="$(openssl rand -hex 32)"
+          cid=$(docker run -d -e BLOG_ADMIN_PASSWORD -p 127.0.0.1:14318:4318 "$tag")
+          trap 'docker logs "$cid"; docker stop -t 2 "$cid" >/dev/null' EXIT
+          curl -fsS --retry 5 --retry-connrefused --retry-delay 1 http://127.0.0.1:14318/api/v1/public/site | jq -e '.projects | type == "array"'
+          docker save "$tag" | gzip > blog-backend-image.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: docker-amd64-${{ github.sha }}
+          path: blog-backend-image.tar.gz
+          retention-days: 14
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

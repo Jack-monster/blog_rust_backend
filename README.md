@@ -161,3 +161,16 @@ cargo run --locked -- restore journal-backup.json data/restored.sqlite3
 在 Actions 的部署日志中查找 Backup 路径。每次发布前的程序与数据保存在 `/etc/jason-blog/releases/` 下独立目录，目录名前缀是**即将部署**的提交短哈希。备份包含私有内容，需定期检查空间并保留可用恢复点。
 
 服务器健康检查失败会尝试恢复上版程序。数据库不会自动倒退。已有版本可以兼容当前数据库时，也可用 git revert 回退变更后推送 main 重新发布。如果数据库升级不兼容，先停止服务并另存现有数据，再从同一次备份成套恢复程序和 data 目录，保留文件属主及权限，核对备份后新增的内容。启动服务后检查公开接口和工作台。
+
+### Docker 镜像包
+
+main 构建会用同一份静态二进制生成非 root 的 Linux amd64 镜像。流水线先运行容器验证公开接口，再上传 `docker-amd64-<提交哈希>` 产物。镜像只包含程序和空数据目录，保留 14 天。下载并解压 Actions 产物后，在设置好 `BLOG_ADMIN_PASSWORD` 的终端执行以下命令。将 `COMMIT` 设置为该次构建的完整提交哈希。
+
+```sh
+docker load -i blog-backend-image.tar.gz
+docker run -d --name blog-preview -p 127.0.0.1:14318:4318 \
+  -e BLOG_ADMIN_PASSWORD -v blog-preview-data:/data "blog-backend:$COMMIT"
+curl -fsS http://127.0.0.1:14318/api/v1/public/site
+```
+
+容器进程使用 UID 和 GID 10001。使用主机目录时确保该账户可写。生产部署仍由 systemd 运行同一版本的程序。
